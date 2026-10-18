@@ -48,7 +48,7 @@ static int32_t get_int32_le(const uint8_t *data) {
 
 void LitimeBmsBle::dump_config() {
   ESP_LOGCONFIG(TAG, "LiTime BMS BLE Monitor:");
-  ESP_LOGCONFIG(TAG, "  Update Interval: %ums", this->get_update_interval());
+  ESP_LOGCONFIG(TAG, "  Update Interval: %lums", static_cast<unsigned long>(this->get_update_interval()));
   LOG_SENSOR("  ", "Total Voltage", this->total_voltage_sensor_);
   LOG_SENSOR("  ", "Current", this->current_sensor_);
   LOG_SENSOR("  ", "Power", this->power_sensor_);
@@ -413,7 +413,7 @@ std::string LitimeBmsBle::decode_failure_flags_(uint32_t flags) {
 
   // Failure flags are less well-documented; return hex for now
   char buf[32];
-  snprintf(buf, sizeof(buf), "Error: 0x%08X", flags);
+  snprintf(buf, sizeof(buf), "Error: 0x%08lX", static_cast<unsigned long>(flags));
   return std::string(buf);
 }
 
