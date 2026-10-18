@@ -513,7 +513,7 @@ bool LitimeBleScanner::parse_device(const espbt::ESPBTDevice &device) {
   std::string services;
   for (auto uuid : device.get_service_uuids()) {
     if (!services.empty()) services += ", ";
-    services += uuid.to_string();
+    services += uuid.to_str();
   }
 
   ESP_LOGI(TAG, "BLE: \"%s\" MAC=%s RSSI=%d Services=[%s]",
