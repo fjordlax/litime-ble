@@ -135,10 +135,6 @@ void LitimeBmsBle::gattc_event_handler(esp_gattc_cb_event_t event,
   ESP_LOGD(TAG, "Received notification: %d bytes",
            param->notify.value_len);
 
-  // Print complete received packet
-  ESP_LOGD(TAG, "RAW HEX: %s",
-           format_hex_pretty(param->notify.value,
-                             param->notify.value_len).c_str());
 
   // Print indexed bytes from the interesting end of the packet
   ESP_LOGD(TAG, "----- LiTime RAW BYTES 88-%d -----",
